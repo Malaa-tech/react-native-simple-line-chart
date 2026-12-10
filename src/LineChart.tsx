@@ -137,10 +137,10 @@ const LineChart = forwardRef<LineChartRef, LineChartProps>(
         };
 
         const panGesture = usePanGesture({
-            ...(extraConfig.simultaneousHandlers &&
-            isSimultaneousHandlersEnabled
-                ? {simultaneousWith: extraConfig.simultaneousHandlers}
-                : {}),
+            // no object spread here: the worklets babel plugin rejects it in hook configs
+            simultaneousWith: isSimultaneousHandlersEnabled
+                ? extraConfig.simultaneousHandlers
+                : undefined,
             activeOffsetX: extraConfig?.activeOffsetX || EXTRA_CONFIG.activeOffsetX,
             onBegin: onPanUpdate,
             onUpdate: onPanUpdate,
