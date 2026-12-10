@@ -1,8 +1,8 @@
 import React, {forwardRef, useEffect, useImperativeHandle} from 'react';
 import {
-    Gesture,
     GestureDetector,
-    PanGestureHandlerEventPayload,
+    PanGestureEvent,
+    usePanGesture,
 } from 'react-native-gesture-handler';
 import {useSharedValue} from 'react-native-reanimated';
 import {EXTRA_CONFIG, LINE_CHART} from './defaults';
@@ -112,7 +112,7 @@ const LineChart = forwardRef<LineChartRef, LineChartProps>(
             }
         }, [lines[activeLineIndex]?.data]);
 
-        const onPanUpdate = (e: PanGestureHandlerEventPayload) => {
+        const onPanUpdate = (e: PanGestureEvent) => {
             'worklet';
 
             if (isSimultaneousHandlersEnabled === true) {
@@ -136,29 +136,17 @@ const LineChart = forwardRef<LineChartRef, LineChartProps>(
             scheduleOnRN(onPointLoseFocusLocal);
         };
 
-        const panGesture =
-            extraConfig.simultaneousHandlers && isSimultaneousHandlersEnabled
-                ? Gesture.Pan()
-                      .simultaneousWithExternalGesture(
-                          extraConfig.simultaneousHandlers,
-                      )
-                      .activeOffsetX(
-                          extraConfig?.activeOffsetX ||
-                              EXTRA_CONFIG.activeOffsetX,
-                      )
-                      .onBegin(onPanUpdate)
-                      .onUpdate(onPanUpdate)
-                      .onTouchesUp(onPanEnd)
-                      .onTouchesCancelled(onPanEnd)
-                : Gesture.Pan()
-                      .activeOffsetX(
-                          extraConfig?.activeOffsetX ||
-                              EXTRA_CONFIG.activeOffsetX,
-                      )
-                      .onBegin(onPanUpdate)
-                      .onUpdate(onPanUpdate)
-                      .onTouchesUp(onPanEnd)
-                      .onTouchesCancelled(onPanEnd);
+        const panGesture = usePanGesture({
+            // no object spread here: the worklets babel plugin rejects it in hook configs
+            simultaneousWith: isSimultaneousHandlersEnabled
+                ? extraConfig.simultaneousHandlers
+                : undefined,
+            activeOffsetX: extraConfig?.activeOffsetX || EXTRA_CONFIG.activeOffsetX,
+            onBegin: onPanUpdate,
+            onUpdate: onPanUpdate,
+            onTouchesUp: onPanEnd,
+            onTouchesCancel: onPanEnd,
+        });
 
         useImperativeHandle(ref, () => ({
             setActiveIndex(index) {

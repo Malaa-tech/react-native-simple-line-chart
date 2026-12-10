@@ -31,7 +31,7 @@ or
 ```bash | pure
 yarn add react-native-simple-line-chart
 ```
-⚠️ Make sure you have [react-native-reanimated](https://docs.swmansion.com/react-native-reanimated/) + [react-native-gesture-handler](https://docs.swmansion.com/react-native-gesture-handler/docs/) + [@shopify/react-native-skia](https://github.com/shopify/react-native-skia) installed in your project.
+⚠️ Make sure you have [react-native-reanimated](https://docs.swmansion.com/react-native-reanimated/) + [react-native-gesture-handler](https://docs.swmansion.com/react-native-gesture-handler/docs/) + [react-native-skia](https://github.com/wcandillon/react-native-skia) installed in your project.
 
 
 ## ⚒️ Usage
