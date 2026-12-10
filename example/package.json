@@ -9,7 +9,7 @@
     "web": "expo start --web"
   },
   "dependencies": {
-    "@shopify/react-native-skia": "2.2.12",
+    "react-native-skia": "2.15.7",
     "@types/react": "~19.1.10",
     "d3": "^7.8.1",
     "expo": "^54.0.33",

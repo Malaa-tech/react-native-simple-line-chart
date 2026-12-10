@@ -1,5 +1,5 @@
 import {useMemo} from 'react';
-import {Skia, vec} from '@shopify/react-native-skia';
+import {Skia, vec} from 'react-native-skia';
 import {Line} from '../types';
 
 interface UseGradientParams {
