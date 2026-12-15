@@ -132,5 +132,34 @@ export default function App() {
 }
 ```
 
+### Using the chart inside a ScrollView
+To let the chart and a parent `ScrollView` recognize touches together, wrap the `ScrollView` in a `GestureDetector` and pass its gesture to the chart:
+
+```tsx | pure
+import { ScrollView } from 'react-native';
+import { GestureDetector, useNativeGesture } from 'react-native-gesture-handler';
+import LineChart from 'react-native-simple-line-chart';
+
+export default function ChartScreen({ lines }) {
+  const scrollGesture = useNativeGesture({});
+
+  return (
+    <GestureDetector gesture={scrollGesture}>
+      <ScrollView>
+        <LineChart
+          lines={lines}
+          extraConfig={{
+            simultaneousHandlers: scrollGesture,
+            activeOffsetX: [-20, 20],
+          }}
+        />
+      </ScrollView>
+    </GestureDetector>
+  );
+}
+```
+
+⚠️ **Breaking in 0.43.0:** `simultaneousHandlers` must be a gesture-handler v3 gesture. Refs and v2 `Gesture.*()` objects no longer work.
+
 ## 📖 Docs
 [Click here for docs and type defs](https://github.com/Malaa-tech/react-native-simple-line-chart/blob/main/docs/globals.md)
