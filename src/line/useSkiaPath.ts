@@ -4,7 +4,7 @@ import {
     useAnimatedReaction,
     SharedValue,
 } from 'react-native-reanimated';
-import {Skia} from '@shopify/react-native-skia';
+import {Skia} from 'react-native-skia';
 import {PathObject} from '../utils';
 
 interface UseSkiaPathParams {

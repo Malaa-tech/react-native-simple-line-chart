@@ -245,7 +245,8 @@ export interface ExtraConfig {
      */
     alwaysStartYAxisFromZero?: boolean;
     /**
-     * Supplying simultaneousHandlers will make the chart work with other gesture handlers
+     * Supplying simultaneousHandlers will make the chart work with other gesture handlers.
+     * Requires react-native-gesture-handler v3: pass a v3 gesture (e.g. from `useNativeGesture()`).
      */
     simultaneousHandlers?: any;
     /**

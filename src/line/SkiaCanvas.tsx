@@ -9,7 +9,7 @@ import {
     PathDef,
     AnimatedProp,
     SkPoint,
-} from '@shopify/react-native-skia';
+} from 'react-native-skia';
 import {Line} from '../types';
 import {parseDashArray} from './useGradient';
 
