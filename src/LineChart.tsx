@@ -11,7 +11,6 @@ import {
     LineChart as LineChartProps,
     LineChartRef,
 } from './types';
-import {getValidSimultaneousHandlers} from './simultaneousHandlers';
 import {isEqual} from './utils';
 import {Platform, View} from 'react-native';
 import ChartWrapper from './ChartWrapper';
@@ -140,7 +139,7 @@ const LineChart = forwardRef<LineChartRef, LineChartProps>(
         const panGesture = usePanGesture({
             // no object spread here: the worklets babel plugin rejects it in hook configs
             simultaneousWith: isSimultaneousHandlersEnabled
-                ? getValidSimultaneousHandlers(extraConfig.simultaneousHandlers)
+                ? extraConfig.simultaneousHandlers
                 : undefined,
             activeOffsetX: extraConfig?.activeOffsetX || EXTRA_CONFIG.activeOffsetX,
             onBegin: onPanUpdate,

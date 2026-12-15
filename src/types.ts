@@ -1,6 +1,6 @@
 import {ColorValue} from 'react-native';
 import {SharedValue} from 'react-native-reanimated';
-import type {SimultaneousHandlers} from './simultaneousHandlers';
+import type {PanGestureConfig} from 'react-native-gesture-handler';
 
 /**
  * The props for the LineChart component
@@ -248,9 +248,9 @@ export interface ExtraConfig {
     /**
      * Supplying simultaneousHandlers will make the chart work with other gesture handlers.
      * Must be a react-native-gesture-handler v3 gesture (e.g. from `useNativeGesture()`), or an array of them.
-     * Refs and v2 `Gesture.*()` objects are ignored, with a warning in development.
+     * Refs and v2 `Gesture.*()` objects are not supported.
      */
-    simultaneousHandlers?: SimultaneousHandlers;
+    simultaneousHandlers?: PanGestureConfig['simultaneousWith'];
     /**
      * Supplying activeOffsetX for the gesture handler, if the offset is reached, the simultaneousHandlers will be disabled
      * @default [0,0]

@@ -159,7 +159,7 @@ export default function ChartScreen({ lines }) {
 }
 ```
 
-⚠️ **Breaking in 0.43.0:** `simultaneousHandlers` must be a gesture-handler v3 gesture. Refs and v2 `Gesture.*()` objects no longer work.
+⚠️ **Breaking in 0.43.0:** `simultaneousHandlers` must be a gesture-handler v3 gesture. Refs and v2 `Gesture.*()` objects are not supported: they fail the type check, and a ref crashes the chart on render.
 
 ## 📖 Docs
 [Click here for docs and type defs](https://github.com/Malaa-tech/react-native-simple-line-chart/blob/main/docs/globals.md)

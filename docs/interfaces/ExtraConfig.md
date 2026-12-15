@@ -159,11 +159,11 @@ exceed the device GPU's max texture size.
 
 ### simultaneousHandlers?
 
-> `optional` **simultaneousHandlers**: `SimultaneousHandlers`
+> `optional` **simultaneousHandlers**: `PanGestureConfig['simultaneousWith']`
 
 Supplying simultaneousHandlers will make the chart work with other gesture handlers.
 Must be a react-native-gesture-handler v3 gesture (e.g. from `useNativeGesture()`), or an array of them.
-Refs and v2 `Gesture.*()` objects are ignored, with a warning in development.
+Refs and v2 `Gesture.*()` objects are not supported.
 
 #### Defined in
 

@@ -7,24 +7,18 @@ import {
 } from 'react-native-gesture-handler';
 import LineChart from 'react-native-simple-line-chart';
 
-type Mode = 'gesture' | 'ref' | 'none';
+type Mode = 'gesture' | 'none';
 
 const MODES: {mode: Mode; title: string; expected: string}[] = [
     {
         mode: 'gesture',
         title: 'v3 gesture',
-        expected: 'Valid. The chart draws, with no warning.',
-    },
-    {
-        mode: 'ref',
-        title: 'Ref (invalid)',
-        expected:
-            'Ignored. The chart draws, with one warning in the console. In 0.43.0 this crashed.',
+        expected: 'The scroll gesture is passed to the chart.',
     },
     {
         mode: 'none',
         title: 'None',
-        expected: 'Nothing passed. The chart draws, with no warning.',
+        expected: 'Nothing is passed to the chart.',
     },
 ];
 
@@ -42,23 +36,15 @@ const DATA = [12, 30, 18, 42, 25, 38, 20, 48, 33, 40].map((y, index) => ({
 export default function ScrollViewExample({onBack}: {onBack: () => void}) {
     const [mode, setMode] = React.useState<Mode>('gesture');
     const [activeValue, setActiveValue] = React.useState<string>();
-    const scrollRef = React.useRef(null);
     const scrollGesture = useNativeGesture({});
 
-    const simultaneousHandlers = {
-        gesture: scrollGesture,
-        // the type rejects a ref, so `any` stands in for an untyped caller
-        ref: scrollRef as any,
-        none: undefined,
-    }[mode];
+    const simultaneousHandlers =
+        mode === 'gesture' ? scrollGesture : undefined;
 
     return (
         <GestureHandlerRootView style={{flex: 1}}>
             <GestureDetector gesture={scrollGesture}>
-                <ScrollView
-                    ref={scrollRef}
-                    contentContainerStyle={{paddingVertical: 80}}
-                >
+                <ScrollView contentContainerStyle={{paddingVertical: 80}}>
                     <Button title="Back" onPress={onBack} />
                     <View
                         style={{
