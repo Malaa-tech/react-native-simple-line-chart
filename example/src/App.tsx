@@ -12,6 +12,7 @@ import {
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import LineChart from 'react-native-simple-line-chart';
 import {DataPoint, LineChartRef} from 'src/types';
+import ScrollViewExample from './ScrollViewExample';
 
 const generateData = ({
     numberOfPoints,
@@ -54,6 +55,9 @@ export default function App() {
     const [chartType, setChartType] = React.useState('linear');
     const [isAnimationEnabled, setIsAnimationEnabled] = React.useState(true);
 
+    const [isScrollViewExample, setIsScrollViewExample] =
+        React.useState(false);
+
     const chartRef = React.useRef<LineChartRef>(null);
 
     const randomize = () => {
@@ -66,6 +70,12 @@ export default function App() {
     React.useEffect(() => {
         randomize();
     }, [numberOfPoints, isEndPoint, numberOfLines, isAreaChart]);
+
+    if (isScrollViewExample) {
+        return (
+            <ScrollViewExample onBack={() => setIsScrollViewExample(false)} />
+        );
+    }
 
     if (!data) {
         return <></>;
@@ -320,6 +330,11 @@ export default function App() {
                         onPress={() => {
                             setUniqueKey(Math.random());
                         }}
+                    />
+                    <Button
+                        title="ScrollView example"
+                        color={color}
+                        onPress={() => setIsScrollViewExample(true)}
                     />
                 </View>
 
